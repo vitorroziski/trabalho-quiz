@@ -1,0 +1,93 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #2196f3, #4caf50);
+    --card-bg: white;
+    --text-color: #333;
+    --primary: #2196f3;
+    --primary-hover: #42a5f5;
+    --alt-bg: #f1f1f1;
+    --alt-hover: #e0e0e0;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Arial', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-color);
+    margin: 0;
+  }
+  
+  header {
+    background: var(--primary);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+  }
+  
+  .container {
+    max-width: 700px;
+    margin: 30px auto;
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+  
+  h1 {
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 20px;
+  }
+  
+  .pergunta {
+    font-weight: bold;
+    margin: 15px 0 8px;
+  }
+  
+  .alternativas label {
+    display: block;
+    background: var(--alt-bg);
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.1s ease;
+  }
+  
+  .alternativas label:hover {
+    background: var(--alt-hover);
+    transform: scale(1.02);
+  }
+  
+  .alternativas input {
+    margin-right: 8px;
+  }
+  
+  button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    display: block;
+    margin: 20px auto 0;
+    transition: background 0.3s ease;
+  }
+  
+  button:hover {
+    background: var(--primary-hover);
+  }
+  
+  #resultado {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+  }
+  

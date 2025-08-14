@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avaliação - Vitor Roziski</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    Nome: Vitor Roziski | Nº 34
+</header>
+
+<div class="container">
+    <h1>Quiz Interativo</h1>
+    <div id="avaliacao"></div>
+    <button onclick="enviarAvaliacao()">Enviar Respostas</button>
+    <div id="resultado"></div>
+</div>
+
+<script>
+const perguntas = [
+    {
+        enunciado: "1) Geografia: Qual é o maior oceano do mundo?",
+        alternativas: [
+            { texto: "Atlântico", correta: false },
+            { texto: "Pacífico", correta: true },
+            { texto: "Índico", correta: false },
+            { texto: "Ártico", correta: false }
+        ]
+    },
+    {
+        enunciado: "2) Ciências: Qual planeta é conhecido como Planeta Vermelho?",
+        alternativas: [
+            { texto: "Júpiter", correta: false },
+            { texto: "Marte", correta: true },
+            { texto: "Saturno", correta: false },
+            { texto: "Vênus", correta: false }
+        ]
+    },
+    {
+        enunciado: "3) Matemática: Quanto é 9 x 8?",
+        alternativas: [
+            { texto: "72", correta: true },
+            { texto: "81", correta: false },
+            { texto: "78", correta: false },
+            { texto: "64", correta: false }
+        ]
+    },
+    {
+        enunciado: "4) História: Quem foi o primeiro presidente do Brasil?",
+        alternativas: [
+            { texto: "Getúlio Vargas", correta: false },
+            { texto: "Deodoro da Fonseca", correta: true },
+            { texto: "Floriano Peixoto", correta: false },
+            { texto: "Dom Pedro II", correta: false }
+        ]
+    },
+    {
+        enunciado: "5) Português: Qual é o plural de 'cidadão'?",
+        alternativas: [
+            { texto: "Cidadões", correta: false },
+            { texto: "Cidadãos", correta: true },
+            { texto: "Cidadães", correta: false },
+            { texto: "Cidadãs", correta: false }
+        ]
+    }
+];
+
+function mostraPerguntas() {
+    const area = document.getElementById("avaliacao");
+    perguntas.forEach((pergunta, indice) => {
+        const divPergunta = document.createElement("div");
+        divPergunta.classList.add("pergunta");
+        divPergunta.textContent = pergunta.enunciado;
+        area.appendChild(divPergunta);
+        mostraAlternativas(pergunta.alternativas, indice);
+    });
+}
+
+function mostraAlternativas(alternativas, indicePergunta) {
+    const area = document.getElementById("avaliacao");
+    const divAlternativas = document.createElement("div");
+    divAlternativas.classList.add("alternativas");
+
+    alternativas.forEach((alt) => {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "pergunta" + indicePergunta;
+        input.value = alt.correta;
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(" " + alt.texto));
+        divAlternativas.appendChild(label);
+    });
+
+    area.appendChild(divAlternativas);
+}
+
+function enviarAvaliacao() {
+    let pontos = 0;
+    perguntas.forEach((pergunta, indice) => {
+        const selecionada = document.querySelector(`input[name="pergunta${indice}"]:checked`);
+        if (selecionada && selecionada.value === "true") {
+            pontos++;
+        }
+    });
+
+    const resultado = document.getElementById("resultado");
+    resultado.textContent = `Você acertou ${pontos} de ${perguntas.length} perguntas.`;
+
+    if (pontos === perguntas.length) {
+        resultado.textContent += " 🏆 Excelente!";
+    } else if (pontos >= 3) {
+        resultado.textContent += " 👍 Muito bem!";
+    } else {
+        resultado.textContent += " 📚 Continue estudando!";
+    }
+}
+
+mostraPerguntas();
+</script>
+
+</body>
+</html>
